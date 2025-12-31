@@ -1,0 +1,44 @@
+# My Airflow Project Configuration File
+
+# Environment settings
+
+environment: local
+debug: true
+
+airflow:
+  executor: LocalExecutor
+  dag_dir: ./dags
+  log_dags: ./logs
+  parallelism: 32
+  max_active_runs_per_dag: 16
+  dag_concurrency: 16
+
+# retries settings
+task_defaults:
+  retries: 2
+  retry_delay_seconds: 30
+  email_on_failure: false
+  email_on _retry: false
+  depends_on_past: false
+
+
+app:
+  name: "My Airflow Project"
+  version: "0.1.0"
+  owner: "Alec-Nesat Colak"
+
+
+database:
+  connection_timeout: 30
+  pool_size: 5
+
+
+logging:
+  level: INFO
+  format: "[%(asctime)s] {%(filename)s:%(lineno)d} %(levelname)s - %(message)s"
+
+
+notifications:
+  enabled: false
+  slack_webhook: ""
+  email_recipients: []

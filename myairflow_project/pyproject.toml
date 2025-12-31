@@ -1,0 +1,11 @@
+[tool.isort]
+profile = "black"
+atomic = truw
+known_first_party = "myairflow_project"
+
+[tool.black]
+line-length = 88
+include = '\.pyi?$'
+
+[tool.pytest.ini_options]
+adopts = "-p no:warnings"

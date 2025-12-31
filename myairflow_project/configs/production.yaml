@@ -1,0 +1,14 @@
+environment: production
+debug: false
+
+task_defaults:
+  retries: 5
+  email_on_failure: true
+
+airflow:
+  executor: KubernetesExecutor
+  parallelism: 120
+  max_active_runs_per_dag: 32
+
+logging:
+  level: WARNING
